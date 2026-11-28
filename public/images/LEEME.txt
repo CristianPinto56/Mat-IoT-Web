@@ -1,0 +1,4 @@
+Aquí van las fotos de la carcasa (.jpg, .png o .webp).
+Después de copiarlas aquí, abre src/components/VistaFisica.jsx y escribe el nombre
+de cada foto arriba del archivo, por ejemplo:  const FOTO_PLAN1_A = '/images/plan1-frente.jpg'
+Consejo: fotos con proporción 4:3 (por ejemplo 1200 x 900 px) y de menos de 300 KB.

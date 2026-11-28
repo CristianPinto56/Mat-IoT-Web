@@ -1,0 +1,696 @@
+/* ESTILOS DE MAT IOT  (un solo archivo, dividido en 4 partes)
+   1. Colores   2. Base y botones   3. Encabezado   4. Secciones y footer */
+
+/* =====================================================================
+   1. COLORES (modo claro y modo oscuro)
+   ===================================================================== */
+
+/* Colores que NO cambian entre claro y oscuro */
+:root {
+  --mt-azul: #0a44a5;
+  --mt-azul-oscuro: #0f1f3d;
+  --mt-azul-claro: #d6e4ff;
+}
+
+/* ---------- MODO CLARO ---------- */
+:root,
+[data-bs-theme='light'] {
+  --mt-fondo: #ffffff;
+  --mt-tarjeta: #ffffff;
+  --mt-tinte: #eef4ff;
+  --mt-borde: #e3e8f5;
+  --mt-texto: #0a2a5e;
+  --mt-texto-2: #4a5875;
+  --mt-mute: #8a94ad;
+  --mt-chip: #e3edff;
+  --mt-acento: #0a44a5;
+
+  --mt-ok: #1a8f55;
+  --mt-ok-bg: #e3f4ea;
+  --mt-precio: #14754a;
+  --mt-rojo: #d93636;
+  --mt-rojo-bg: #fdecec;
+  --mt-ambar: #ba7517;
+  --mt-ambar-bg: #fdf3dc;
+
+  /* Le decimos a Bootstrap que use nuestros colores */
+  --bs-body-bg: var(--mt-fondo);
+  --bs-body-color: var(--mt-texto);
+  --bs-border-color: var(--mt-borde);
+}
+
+/* ---------- MODO OSCURO ---------- */
+[data-bs-theme='dark'] {
+  --mt-fondo: #0b1220;
+  --mt-tarjeta: #121b2e;
+  --mt-tinte: #16233d;
+  --mt-borde: #243350;
+  --mt-texto: #e8eefb;
+  --mt-texto-2: #a9b7d3;
+  --mt-mute: #7384a6;
+  --mt-chip: #1b2b4b;
+  --mt-acento: #7fa6ff;
+
+  --mt-ok: #3fcb86;
+  --mt-ok-bg: #10301f;
+  --mt-precio: #3fcb86;
+  --mt-rojo: #ff7b7b;
+  --mt-rojo-bg: #2a1517;
+  --mt-ambar: #f5b545;
+  --mt-ambar-bg: #2b2113;
+
+  --bs-body-bg: var(--mt-fondo);
+  --bs-body-color: var(--mt-texto);
+  --bs-border-color: var(--mt-borde);
+}
+
+/* =====================================================================
+   2. BASE: tipografía, tarjetas y botones
+   ===================================================================== */
+
+html {
+  scroll-behavior: smooth; /* los links del menú se deslizan suavemente */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto; /* respeta a quien tiene desactivadas las animaciones */
+  }
+}
+
+:root {
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+  outline: 3px solid var(--mt-acento);
+  outline-offset: 2px;
+}
+.bloque-azul :focus-visible,
+.contacto :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+  padding: 4rem 0;
+}
+.seccion-sin-arriba {
+  padding-top: 0.5rem; /* las secciones siguientes van más pegadas a la anterior */
+}
+
+.encabezado-seccion {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.encabezado-seccion h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+.encabezado-seccion p {
+  color: var(--mt-texto-2);
+  margin: 0 auto;
+  max-width: 40rem;
+}
+
+.etiqueta-seccion {
+  display: inline-block;
+  background: var(--mt-rojo-bg);
+  color: var(--mt-rojo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.texto-suave {
+  color: var(--mt-texto-2);
+}
+
+/* ---------- Tarjetas de Bootstrap con nuestra paleta ---------- */
+.card {
+  --bs-card-bg: var(--mt-tarjeta);
+  --bs-card-color: var(--mt-texto);
+  --bs-card-border-color: var(--mt-borde);
+  --bs-card-border-radius: 1rem;
+}
+
+/* ---------- Botones de Bootstrap con el azul de Mat IoT ---------- */
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--mt-azul);
+  --bs-btn-border-color: var(--mt-azul);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #083783;
+  --bs-btn-hover-border-color: #083783;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #072f6f;
+  --bs-btn-active-border-color: #072f6f;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: var(--mt-azul);
+  --bs-btn-disabled-border-color: var(--mt-azul);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--mt-acento);
+  --bs-btn-border-color: var(--mt-acento);
+  --bs-btn-hover-color: var(--mt-fondo);
+  --bs-btn-hover-bg: var(--mt-acento);
+  --bs-btn-hover-border-color: var(--mt-acento);
+  --bs-btn-active-color: var(--mt-fondo);
+  --bs-btn-active-bg: var(--mt-acento);
+  --bs-btn-active-border-color: var(--mt-acento);
+  --bs-btn-disabled-color: var(--mt-acento);
+  --bs-btn-disabled-border-color: var(--mt-acento);
+}
+
+/* Botón blanco (sobre fondo azul) con texto azul */
+.btn-light {
+  --bs-btn-color: var(--mt-azul);
+  --bs-btn-hover-color: var(--mt-azul);
+  --bs-btn-active-color: var(--mt-azul);
+  --bs-btn-disabled-color: var(--mt-azul);
+  font-weight: 600;
+}
+
+/* Botón verde de WhatsApp (una variante nueva que creamos nosotros) */
+.btn-whatsapp {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #1a8f55;
+  --bs-btn-border-color: #1a8f55;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #14754a;
+  --bs-btn-hover-border-color: #14754a;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #14754a;
+  --bs-btn-active-border-color: #14754a;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: #1a8f55;
+  --bs-btn-disabled-border-color: #1a8f55;
+  font-weight: 600;
+}
+
+/* Botón redondo del modo claro/oscuro */
+.btn-tema {
+  --bs-btn-color: var(--mt-texto);
+  --bs-btn-bg: var(--mt-tarjeta);
+  --bs-btn-border-color: var(--mt-borde);
+  --bs-btn-hover-color: var(--mt-texto);
+  --bs-btn-hover-bg: var(--mt-tinte);
+  --bs-btn-hover-border-color: var(--mt-borde);
+  --bs-btn-active-color: var(--mt-texto);
+  --bs-btn-active-bg: var(--mt-tinte);
+  --bs-btn-active-border-color: var(--mt-borde);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(10, 42, 94, 0.25);
+  z-index: 1030;
+}
+.btn-tema i {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* =====================================================================
+   3. ENCABEZADO: navbar, hero, celulares y tarjeta indicador
+   ===================================================================== */
+
+.bloque-azul {
+  background: var(--mt-azul);
+  color: #ffffff;
+}
+
+/* ---------- Navbar ---------- */
+.navbar-matiot {
+  padding: 0.9rem 0;
+}
+.navbar-matiot .navbar-brand {
+  color: #ffffff;
+  font-size: 1.25rem;
+}
+.navbar-matiot .nav-link {
+  color: var(--mt-azul-claro);
+  font-size: 0.9rem;
+}
+.navbar-matiot .nav-link:hover,
+.navbar-matiot .nav-link:focus {
+  color: #ffffff;
+}
+
+.logo-circulo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  /* el padding de abajo es grande a propósito: deja espacio para que la
+     tarjeta indicador se monte encima del azul */
+  padding: 2.25rem 0 7.75rem;
+}
+
+.etiqueta-hero {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.78rem;
+}
+
+.hero-titulo {
+  color: #ffffff;
+  font-size: clamp(2rem, 4.5vw, 2.9rem); /* se adapta al ancho de la pantalla */
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 1.1rem 0 0.9rem;
+}
+
+.hero-texto {
+  color: var(--mt-azul-claro);
+  font-size: 1.1rem;
+  max-width: 32rem;
+  margin-bottom: 1.6rem;
+}
+
+/* ---------- Celulares con capturas reales ---------- */
+.celulares {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.celular {
+  width: min(180px, 42vw); /* 180px en pantallas grandes; se achica en celulares */
+  height: auto;
+  display: block;
+  border-radius: 28px;
+  border: 4px solid var(--mt-azul-oscuro); /* el "marco" del celular */
+  background: #f4f6fb;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+}
+.celular-bajo {
+  margin-top: 28px; /* el segundo celular va un poco más abajo */
+}
+.celulares-leyenda {
+  margin: 0.9rem 0 0;
+  font-size: 0.8rem;
+  color: var(--mt-azul-claro);
+}
+
+/* Línea "Compatible por ahora solo con Android" bajo los botones del hero */
+.hero-aviso {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--mt-azul-claro);
+}
+.hero-aviso i {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* Barra verde / amarilla / roja (la usan el celular y la tarjeta indicador) */
+.barra-niveles {
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #1a8f55 15%, #f5a524 15% 45%, #d93636 45%);
+}
+.barra-niveles-grande {
+  height: 12px;
+  border-radius: 6px;
+}
+
+/* ---------- Tarjeta indicador (se monta sobre el azul) ---------- */
+.indicador-seccion {
+  margin-top: -5.5rem; /* margen NEGATIVO: sube la tarjeta sobre el header */
+  position: relative;
+  z-index: 2; /* para que quede por encima del azul */
+}
+.tarjeta-indicador {
+  padding: 1.75rem 2.25rem;
+  box-shadow: 0 14px 40px rgba(10, 42, 94, 0.18);
+}
+.indicador-etiqueta {
+  color: var(--mt-texto-2);
+  font-size: 0.9rem;
+}
+.indicador-valor {
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 0.9rem;
+}
+.badge-normal {
+  background: var(--mt-ok-bg);
+  color: var(--mt-ok);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+  vertical-align: middle;
+}
+.indicador-escala {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--mt-texto-2);
+  margin-top: 0.4rem;
+}
+.columna-beneficios li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--mt-texto-2);
+  margin: 0.55rem 0;
+}
+.columna-beneficios i {
+  color: var(--mt-acento);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* Línea separadora vertical solo en pantallas grandes */
+@media (min-width: 992px) {
+  .columna-beneficios {
+    border-left: 1px solid var(--mt-borde);
+    padding-left: 2rem;
+  }
+}
+
+/* =====================================================================
+   4. SECCIONES, CONTACTO Y FOOTER
+   ===================================================================== */
+
+/* ---------- Íconos dentro de cajitas (se reutiliza en varias secciones) ---------- */
+.icono-caja {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--mt-chip);
+  color: var(--mt-acento);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+.icono-caja i {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.icono-caja-grande {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  margin-bottom: 0;
+}
+.icono-caja-grande i {
+  font-size: 1.75rem;
+}
+
+/* ---------- El problema ---------- */
+.tarjeta-problema {
+  border-top: 4px solid var(--tono); /* el color depende de la clase tono-* */
+}
+.tarjeta-problema .card-body {
+  padding: 1.5rem;
+}
+.tarjeta-problema h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+.tarjeta-problema p {
+  margin-bottom: 0.4rem;
+}
+.tarjeta-problema .icono-caja {
+  background: var(--tono-bg);
+  color: var(--tono);
+}
+
+.tono-rojo {
+  --tono: var(--mt-rojo);
+  --tono-bg: var(--mt-rojo-bg);
+}
+.tono-ambar {
+  --tono: var(--mt-ambar);
+  --tono-bg: var(--mt-ambar-bg);
+}
+.tono-azul {
+  --tono: var(--mt-acento);
+  --tono-bg: var(--mt-tinte);
+}
+
+.solucion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  background: var(--mt-ok-bg);
+  border-radius: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.solucion i,
+.solucion strong {
+  color: var(--mt-precio);
+}
+.solucion i {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+/* ---------- Componentes ---------- */
+.tarjeta-componente {
+  text-align: center;
+}
+.tarjeta-componente .card-body {
+  padding: 1.25rem 1rem;
+}
+.tarjeta-componente h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.tarjeta-componente p {
+  font-size: 0.82rem;
+  color: var(--mt-texto-2);
+  margin: 0;
+}
+
+/* ---------- Planes (tabla comparativa) ---------- */
+.tabla-planes {
+  max-width: 980px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.tabla-planes table {
+  min-width: 640px; /* en celular la tabla se desliza hacia el lado en vez de apretarse */
+}
+.tabla-planes .table {
+  /* variables de la tabla de Bootstrap: fondo transparente para ver el de la tarjeta */
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--mt-texto);
+  --bs-table-border-color: var(--mt-borde);
+}
+.tabla-planes th,
+.tabla-planes td {
+  padding: 0.85rem 1rem;
+}
+/* Línea vertical entre columnas: en TODAS las celdas menos la primera
+   (así también queda la línea entre los textos de la izquierda y el Plan 1) */
+.tabla-planes td:not(:first-child),
+.tabla-planes thead th:not(:first-child) {
+  border-left: 1px solid var(--mt-borde);
+}
+
+/* Primera columna: nombre de cada fila */
+.tabla-planes tbody th {
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--mt-texto-2);
+}
+.tabla-planes tbody th small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--mt-mute);
+}
+.tabla-planes .fila-precio th {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--mt-texto);
+}
+
+/* Cabeceras de cada plan */
+.cabecera-plan h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+.cabecera-plan small {
+  display: block;
+  font-weight: 400;
+  color: var(--mt-mute);
+}
+.cabecera-plan2 {
+  --bs-table-bg: var(--mt-azul);
+  --bs-table-color: #ffffff;
+  color: #ffffff;
+}
+.cabecera-plan2 small {
+  color: var(--mt-azul-claro);
+}
+.etiqueta-destacado {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--mt-azul);
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Columna del Plan 2: azul suave de arriba a abajo */
+.celda-plan2 {
+  --bs-table-bg: var(--mt-tinte);
+}
+
+/* Precios: lo único verde de la tabla, más grandes que el resto */
+.precio {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: var(--mt-precio);
+}
+.precio-sufijo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mt-texto-2);
+  margin-left: 0.25rem;
+}
+.icono-ok {
+  color: var(--mt-ok);
+}
+
+/* ---------- Soporte ---------- */
+.tarjeta-soporte .card-body {
+  padding: 1.6rem;
+}
+.tarjeta-soporte h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.tarjeta-soporte p {
+  color: var(--mt-texto-2);
+  line-height: 1.55;
+}
+.badge-incluido {
+  display: inline-block;
+  background: var(--mt-ok-bg);
+  color: var(--mt-precio);
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Vista física ---------- */
+.grupo-plan {
+  background: var(--mt-tarjeta);
+  border: 1px solid var(--mt-borde);
+  border-radius: 1.1rem;
+  padding: 1.1rem;
+  height: 100%;
+}
+.grupo-azul {
+  background: var(--mt-tinte);
+}
+
+.pill-plan {
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+}
+.pill-contorno {
+  border: 1.5px solid var(--mt-acento);
+  color: var(--mt-acento);
+}
+.pill-solida {
+  border: 1.5px solid var(--mt-azul);
+  background: var(--mt-azul);
+  color: #ffffff;
+}
+
+/* Todas las imágenes tienen proporción 4:3 y llenan su espacio sin deformarse */
+.imagen-fisica img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+  display: block;
+  object-fit: cover; /* recorta la imagen para llenar el espacio sin deformarla */
+}
+.imagen-fisica figcaption {
+  font-size: 0.8rem;
+  color: var(--mt-texto-2);
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Contacto (banda azul) ---------- */
+.contacto {
+  background: var(--mt-azul);
+  color: #ffffff;
+  text-align: center;
+  padding: 4rem 0;
+}
+.contacto h2 {
+  color: #ffffff;
+  font-weight: 700;
+}
+.contacto p {
+  color: var(--mt-azul-claro);
+}
+.contacto-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.25rem auto;
+}
+
+/* ---------- Footer ---------- */
+.pie {
+  background: var(--mt-azul-oscuro);
+  color: #b7c6ea;
+  padding: 1.5rem 0;
+  font-size: 0.85rem;
+}
+.pie-contenido {
+  padding-right: 5rem; /* deja libre la esquina donde flota el botón del tema */
+}
+.pie a {
+  color: #b7c6ea;
+  text-decoration: none;
+}
+.pie a:hover {
+  color: #ffffff;
+}

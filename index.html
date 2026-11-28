@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ===== SEO básico ===== -->
+    <title>Mat IoT | Detector de fugas de gas licuado con ESP32 y app Android</title>
+    <meta
+      name="description"
+      content="Mat IoT detecta fugas de gas licuado con un sensor MQ-6 y una placa ESP32, y te avisa en tiempo real en una app Android. Conoce los planes e instalación a domicilio."
+    />
+    <meta name="theme-color" content="#0A44A5" />
+    <!-- IMPORTANTE: cambia TU-SITIO.netlify.app por tu dirección real cuando la tengas -->
+    <link rel="canonical" href="https://TU-SITIO.netlify.app/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- ===== Al compartir el link (WhatsApp, Facebook, etc.) ===== -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="Mat IoT" />
+    <meta property="og:title" content="Mat IoT | Detector de fugas de gas licuado" />
+    <meta
+      property="og:description"
+      content="Sensor MQ-6 con ESP32 y una app Android que te avisa en tiempo real."
+    />
+    <meta property="og:url" content="https://TU-SITIO.netlify.app/" />
+    <meta property="og:image" content="https://TU-SITIO.netlify.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- ===== Datos estructurados para Google (JSON-LD) ===== -->
+    <!-- Si cambias los precios en src/data/contenido.js, cámbialos también aquí -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Mat IoT - Detector de fugas de gas licuado",
+        "description": "Sistema con sensor MQ-6 y placa ESP32 que detecta fugas de gas licuado y avisa en tiempo real a una app Android.",
+        "image": "https://TU-SITIO.netlify.app/og-image.png",
+        "brand": { "@type": "Brand", "name": "Mat IoT" },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Plan 1 ESP32",
+            "price": "69990",
+            "priceCurrency": "CLP",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plan 2 ESP32",
+            "price": "89990",
+            "priceCurrency": "CLP",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      }
+    </script>
+
+    <!-- ===== Tipografía (Inter) ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Aplica el tema guardado ANTES de pintar la página (evita parpadeo blanco) -->
+    <script>
+      (function () {
+        try {
+          var tema = localStorage.getItem('tema-matiot');
+          if (tema !== 'light' && tema !== 'dark') {
+            tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-bs-theme', tema);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
