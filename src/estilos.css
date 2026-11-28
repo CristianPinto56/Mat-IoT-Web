@@ -694,3 +694,8 @@ body {
 .pie a:hover {
   color: #ffffff;
 }
+
+/* Ocultar marca de netlify */
+#nl-badge-frame {
+    display: none !important;
+}
