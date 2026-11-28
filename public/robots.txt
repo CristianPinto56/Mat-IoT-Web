@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Cambia TU-SITIO.netlify.app por tu dirección real
-Sitemap: https://TU-SITIO.netlify.app/sitemap.xml
+Sitemap: https://mat-iot-web.netlify.app/
